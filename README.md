@@ -50,6 +50,12 @@ Each module defaults to the vulnerable 4.2.0 and can be switched to the fixed
 | --- | --- | --- | --- | --- |
 | CVE-2026-123882 | The JSON deserialization allowlist checked only the outer class, so an array or generic type id could smuggle in a blocked class and Jackson would create it anyway | 7.2.0, 7.1.0 to 7.1.3, 7.0.0 to 7.0.8 and older | 7.2.1, 7.1.4, 7.0.9 | [spring-integration/CVE-2026-123882-allowlist-bypass](spring-integration/CVE-2026-123882-allowlist-bypass) |
 
+## Spring Framework examples
+
+| CVE | What went wrong, in plain words | Affected | Fixed | Example |
+| --- | --- | --- | --- | --- |
+| CVE-2026-123897 | The data binder's 256 entry auto-grow limit was not applied with direct field access, so one request parameter naming a huge list index could force a giant allocation and exhaust the heap | 7.0.0 to 7.0.10.1, 6.2.0 to 6.2.21 and older | 7.0.11 (older lines Enterprise Support only) | [spring-framework/CVE-2026-123897-binder-dos](spring-framework/CVE-2026-123897-binder-dos) |
+
 ## How to run an example
 
 The Spring Boot examples need JDK 21 and Maven. The Brotli example needs
