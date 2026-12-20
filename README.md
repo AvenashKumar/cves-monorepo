@@ -44,13 +44,19 @@ Each module defaults to the vulnerable 4.2.0 and can be switched to the fixed
 | --- | --- | --- | --- | --- |
 | CVE-2026-33557, residual CVE-2026-110985 | The broker's default JWT validator accepted any invented token without checking its signature, so an attacker could authenticate as any user, including a superuser; the first fix left a silent fallback when no JWKS endpoint URL was configured | Kafka 4.1.0 to 4.1.1, residual 4.1.0 to 4.1.2, 4.2.0 to 4.2.1, 4.3.0 | 4.2.2, 4.3.1, 4.4.0 | [kafka/CVE-2026-33557-forged-jwt](kafka/CVE-2026-33557-forged-jwt) |
 
+## Spring Integration examples
+
+| CVE | What went wrong, in plain words | Affected | Fixed | Example |
+| --- | --- | --- | --- | --- |
+| CVE-2026-123882 | The JSON deserialization allowlist checked only the outer class, so an array or generic type id could smuggle in a blocked class and Jackson would create it anyway | 7.2.0, 7.1.0 to 7.1.3, 7.0.0 to 7.0.8 and older | 7.2.1, 7.1.4, 7.0.9 | [spring-integration/CVE-2026-123882-allowlist-bypass](spring-integration/CVE-2026-123882-allowlist-bypass) |
+
 ## How to run an example
 
 The Spring Boot examples need JDK 21 and Maven. The Brotli example needs
 Node.js and has its own run instructions in its README. The HTTP/2 example
 needs Python 3 and two NGINX builds, with instructions in its README.
 The Kafka example needs JDK 21 and curl; its check script downloads the
-official jars itself.
+official jars itself. The Spring Integration example needs JDK 21 and Maven.
 Pick a module and
 run its test on the vulnerable version first:
 
