@@ -26,10 +26,17 @@ Each module defaults to the vulnerable 4.2.0 and can be switched to the fixed
 | CVE-2026-59465 | A gRPC security matcher leaked state between application contexts, which could switch off CSRF protection for a normal endpoint | 4.2.0 | 4.2.1 | [spring-boot/CVE-2026-59465-grpc-csrf-matcher](spring-boot/CVE-2026-59465-grpc-csrf-matcher) |
 | CVE-2026-59466 | When deployed as a WAR file, the Spring Session cookie was missing its Secure flag, so the session id could travel over plain HTTP | 4.2.0 | 4.2.1 | [spring-boot/CVE-2026-59466-session-cookie-secure-flag](spring-boot/CVE-2026-59466-session-cookie-secure-flag) |
 
+## Brotli examples
+
+| CVE | What went wrong, in plain words | Affected | Fixed | Example |
+| --- | --- | --- | --- | --- |
+| CVE-2026-111497 | Brotli2Shell: the decoder treated an invalid block switch as a need for more input and kept appending bytes to an eight byte internal buffer, corrupting decoder state | Brotli 1.0.3 to 1.2.0, Node.js 24.22.0 | Brotli 1.2.1, Node.js 24.22.1 | [brotli/CVE-2026-111497-brotli2shell](brotli/CVE-2026-111497-brotli2shell) |
+
 ## How to run an example
 
-You need JDK 21 and Maven. Pick a module and run its test on the vulnerable
-version first:
+The Spring Boot examples need JDK 21 and Maven. The Brotli example needs
+Node.js and has its own run instructions in its README. Pick a module and
+run its test on the vulnerable version first:
 
 ```bash
 cd spring-boot/CVE-2026-59463-webflux-actuator-anonymous
