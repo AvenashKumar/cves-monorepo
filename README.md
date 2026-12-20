@@ -38,11 +38,19 @@ Each module defaults to the vulnerable 4.2.0 and can be switched to the fixed
 | --- | --- | --- | --- | --- |
 | CVE-2026-49975, CVE-2026-47774 | HTTP/2 Bomb: one byte header references expanded into full header entries in server memory, and stalled requests pinned them there, so small traffic consumed large memory | Apache httpd 2.4.17 to 2.4.67, Envoy, NGINX before 1.29.8 | httpd 2.4.68, NGINX 1.29.8 | [http2/CVE-2026-49975-http2-bomb](http2/CVE-2026-49975-http2-bomb) |
 
+## Kafka examples
+
+| CVE | What went wrong, in plain words | Affected | Fixed | Example |
+| --- | --- | --- | --- | --- |
+| CVE-2026-33557, residual CVE-2026-110985 | The broker's default JWT validator accepted any invented token without checking its signature, so an attacker could authenticate as any user, including a superuser; the first fix left a silent fallback when no JWKS endpoint URL was configured | Kafka 4.1.0 to 4.1.1, residual 4.1.0 to 4.1.2, 4.2.0 to 4.2.1, 4.3.0 | 4.2.2, 4.3.1, 4.4.0 | [kafka/CVE-2026-33557-forged-jwt](kafka/CVE-2026-33557-forged-jwt) |
+
 ## How to run an example
 
 The Spring Boot examples need JDK 21 and Maven. The Brotli example needs
 Node.js and has its own run instructions in its README. The HTTP/2 example
 needs Python 3 and two NGINX builds, with instructions in its README.
+The Kafka example needs JDK 21 and curl; its check script downloads the
+official jars itself.
 Pick a module and
 run its test on the vulnerable version first:
 
