@@ -1,0 +1,54 @@
+# CVEs Monorepo: vulnerabilities explained with runnable code
+
+Each folder in this repo is a small, runnable example of a real security
+vulnerability. Every example shows the bug happening on the affected version,
+then shows it gone on the patched version. The goal is simple: read the plain
+words explanation, run the code, and see the bug with your own eyes.
+
+## Educational use only
+
+Every vulnerability in this repo is already patched and publicly documented by
+the vendor. These examples exist for learning and defense: understanding how a
+bug worked so you can spot the same pattern in your own code and configuration.
+Run them only on your own machine. Do not point these techniques at systems you
+do not own.
+
+## Spring Boot examples
+
+All four examples below were fixed in Spring Boot 4.2.1 (shipped 2026-12-17).
+Each module defaults to the vulnerable 4.2.0 and can be switched to the fixed
+4.2.1 with one property.
+
+| CVE | What went wrong, in plain words | Affected | Fixed | Example |
+| --- | --- | --- | --- | --- |
+| CVE-2026-59463 | Actuator endpoints in WebFlux apps showed secret values to anonymous visitors who should have seen them masked | 4.2.0 | 4.2.1 | [spring-boot/CVE-2026-59463-webflux-actuator-anonymous](spring-boot/CVE-2026-59463-webflux-actuator-anonymous) |
+| CVE-2026-59464 | The Cloud Foundry actuator support wrote attacker controlled text into the application log without cleaning it, so fake log lines could be injected | 4.2.0 | 4.2.1 | [spring-boot/CVE-2026-59464-cloudfoundry-log-injection](spring-boot/CVE-2026-59464-cloudfoundry-log-injection) |
+| CVE-2026-59465 | A gRPC security matcher leaked state between application contexts, which could switch off CSRF protection for a normal endpoint | 4.2.0 | 4.2.1 | [spring-boot/CVE-2026-59465-grpc-csrf-matcher](spring-boot/CVE-2026-59465-grpc-csrf-matcher) |
+| CVE-2026-59466 | When deployed as a WAR file, the Spring Session cookie was missing its Secure flag, so the session id could travel over plain HTTP | 4.2.0 | 4.2.1 | [spring-boot/CVE-2026-59466-session-cookie-secure-flag](spring-boot/CVE-2026-59466-session-cookie-secure-flag) |
+
+## How to run an example
+
+You need JDK 21 and Maven. Pick a module and run its test on the vulnerable
+version first:
+
+```bash
+cd spring-boot/CVE-2026-59463-webflux-actuator-anonymous
+mvn test
+```
+
+The test asserts the vulnerable behavior, so on 4.2.0 it passes: the bug is
+really there. Then run the same test on the patched version:
+
+```bash
+mvn test -Dspring-boot.version=4.2.1
+```
+
+Now the test fails, because the vulnerable behavior is gone. That failure is
+the fix, proven. Each module README explains exactly what to look for, and
+gives curl commands if you want to poke the running app yourself.
+
+## Why this repo exists
+
+Security advisories are written for people who already understand the system.
+These examples are written for everyone else. If a bug can be explained with a
+small program and a few plain sentences, it should be.
