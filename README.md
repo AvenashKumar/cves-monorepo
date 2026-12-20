@@ -32,10 +32,18 @@ Each module defaults to the vulnerable 4.2.0 and can be switched to the fixed
 | --- | --- | --- | --- | --- |
 | CVE-2026-111497 | Brotli2Shell: the decoder treated an invalid block switch as a need for more input and kept appending bytes to an eight byte internal buffer, corrupting decoder state | Brotli 1.0.3 to 1.2.0, Node.js 24.22.0 | Brotli 1.2.1, Node.js 24.22.1 | [brotli/CVE-2026-111497-brotli2shell](brotli/CVE-2026-111497-brotli2shell) |
 
+## HTTP/2 examples
+
+| CVE | What went wrong, in plain words | Affected | Fixed | Example |
+| --- | --- | --- | --- | --- |
+| CVE-2026-49975, CVE-2026-47774 | HTTP/2 Bomb: one byte header references expanded into full header entries in server memory, and stalled requests pinned them there, so small traffic consumed large memory | Apache httpd 2.4.17 to 2.4.67, Envoy, NGINX before 1.29.8 | httpd 2.4.68, NGINX 1.29.8 | [http2/CVE-2026-49975-http2-bomb](http2/CVE-2026-49975-http2-bomb) |
+
 ## How to run an example
 
 The Spring Boot examples need JDK 21 and Maven. The Brotli example needs
-Node.js and has its own run instructions in its README. Pick a module and
+Node.js and has its own run instructions in its README. The HTTP/2 example
+needs Python 3 and two NGINX builds, with instructions in its README.
+Pick a module and
 run its test on the vulnerable version first:
 
 ```bash
