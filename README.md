@@ -15,13 +15,14 @@ do not own.
 
 ## Index, sorted by severity
 
-30 examples: 14 Critical, 12 High, 3 Medium, 1 Low.
+31 examples: 15 Critical, 12 High, 3 Medium, 1 Low.
 
 | CVE | Severity | What went wrong, in plain words | Affected | Fixed | Example |
 | --- | --- | --- | --- | --- | --- |
 | CVE-2026-131524 | Critical (10.0) | Cisco ASA and FTD VPN web server had a heap buffer overflow reachable before login, so a stranger could run code on the firewall | ASA and FTD releases below the first fixed release | Cisco first fixed releases (see module) | [cisco/CVE-2026-131524-asa-ftd-vpn-rce](cisco/CVE-2026-131524-asa-ftd-vpn-rce) |
 | CVE-2026-120017 | Critical (10.0) | SAP NetWeaver SAML sign-on did not properly verify assertion signatures, so a forged SAML response could log the attacker in as any user | SAP_BASIS 702, 731, 740, 750 to 758, 816, 920 to 922 with SAML 2.0 sign-on | SAP Security Note 3849308 | [sap/CVE-2026-120017-netweaver-saml-bypass](sap/CVE-2026-120017-netweaver-saml-bypass) |
 | CVE-2026-41940 | Critical (9.8) | cPanel wrote the username into a session file without cleaning newlines, so injected fields like hasroot=1 turned a stranger into a logged in admin | cPanel and WHM after 11.40 below fixed builds, DNSOnly, WP Squared | Fixed builds per branch, for example 11.136.0.5 | [cpanel/CVE-2026-41940-auth-bypass](cpanel/CVE-2026-41940-auth-bypass) |
+| CVE-2026-129701 | Critical (9.8) | Grails Spring Security REST accepted encrypted JWTs without a signature, so anyone with the public key could log in as any user | Grails Spring Security REST 7.0.0-M4 to 7.0.17, 7.1.0 to 7.1.7, 7.2.0 to 7.2.4, 8.0.0-M1 to 8.0.0 with useEncryptedJwt on | 7.0.18, 7.1.8, 7.2.5, 8.0.1 | [grails/CVE-2026-129701-encrypted-jwt-no-signature](grails/CVE-2026-129701-encrypted-jwt-no-signature) |
 | CVE-2026-143945 | Critical (9.8) | Node.js JSON.parse cleanup on malformed deeply nested input freed memory still in use, corrupting the process even though the error was caught | Node.js 26.0.0 to 26.15.0, 27 alphas | Node.js 26.15.1 | [node/CVE-2026-143945-json-parse-corruption](node/CVE-2026-143945-json-parse-corruption) |
 | CVE-2026-46817 | Critical (9.8) | Oracle Payments File Transmission could be taken over by an unauthenticated attacker over HTTP; Oracle publishes almost no mechanism detail | Oracle E-Business Suite 12.2.3 to 12.2.15 | May 2026 Critical Security Patch Update | [oracle/CVE-2026-46817-payments-takeover](oracle/CVE-2026-46817-payments-takeover) |
 | CVE-2026-88771 | Critical (9.5) | Citrix NetScaler improper input validation let an unauthenticated attacker run arbitrary commands on the gateway, default config included | NetScaler ADC and Gateway below fixed builds | CTX697096 fixed builds per train | [citrix/CVE-2026-88771-netscaler-rce](citrix/CVE-2026-88771-netscaler-rce) |
