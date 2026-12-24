@@ -15,7 +15,7 @@ do not own.
 
 ## Index, sorted by severity
 
-33 examples: 17 Critical, 12 High, 3 Medium, 1 Low.
+34 examples: 18 Critical, 12 High, 3 Medium, 1 Low.
 
 | CVE | Severity | What went wrong, in plain words | Affected | Fixed | Example |
 | --- | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ do not own.
 | CVE-2026-41940 | Critical (9.8) | cPanel wrote the username into a session file without cleaning newlines, so injected fields like hasroot=1 turned a stranger into a logged in admin | cPanel and WHM after 11.40 below fixed builds, DNSOnly, WP Squared | Fixed builds per branch, for example 11.136.0.5 | [cpanel/CVE-2026-41940-auth-bypass](cpanel/CVE-2026-41940-auth-bypass) |
 | CVE-2026-134176 | Critical (9.8) | Apache Roller installer took its page title from the request and looked it up as a message key, and Struts evaluated part of an unknown key as an OGNL expression, so a stranger could run server commands with one request | Apache Roller 6.1.6 through 6.1.7 | 6.1.8 | [apache-roller/CVE-2026-134176-installer-title-ognl](apache-roller/CVE-2026-134176-installer-title-ognl) |
 | CVE-2026-129701 | Critical (9.8) | Grails Spring Security REST accepted encrypted JWTs without a signature, so anyone with the public key could log in as any user | Grails Spring Security REST 7.0.0-M4 to 7.0.17, 7.1.0 to 7.1.7, 7.2.0 to 7.2.4, 8.0.0-M1 to 8.0.0 with useEncryptedJwt on | 7.0.18, 7.1.8, 7.2.5, 8.0.1 | [grails/CVE-2026-129701-encrypted-jwt-no-signature](grails/CVE-2026-129701-encrypted-jwt-no-signature) |
+| CVE-2026-158040 | Critical (9.8) | Amazon Deep Java Library loaded and initialized precompiled Java classes bundled inside a model package, so whoever supplied the model supplied code that ran in the loading process | ai.djl:api 0.7.0 to 0.38.0 | 0.39.0 (bundled classes opt-in only) | [djl/CVE-2026-158040-bundled-classes](djl/CVE-2026-158040-bundled-classes) |
 | CVE-2026-143945 | Critical (9.8) | Node.js JSON.parse cleanup on malformed deeply nested input freed memory still in use, corrupting the process even though the error was caught | Node.js 26.0.0 to 26.15.0, 27 alphas | Node.js 26.15.1 | [node/CVE-2026-143945-json-parse-corruption](node/CVE-2026-143945-json-parse-corruption) |
 | CVE-2026-46817 | Critical (9.8) | Oracle Payments File Transmission could be taken over by an unauthenticated attacker over HTTP; Oracle publishes almost no mechanism detail | Oracle E-Business Suite 12.2.3 to 12.2.15 | May 2026 Critical Security Patch Update | [oracle/CVE-2026-46817-payments-takeover](oracle/CVE-2026-46817-payments-takeover) |
 | CVE-2026-88771 | Critical (9.5) | Citrix NetScaler improper input validation let an unauthenticated attacker run arbitrary commands on the gateway, default config included | NetScaler ADC and Gateway below fixed builds | CTX697096 fixed builds per train | [citrix/CVE-2026-88771-netscaler-rce](citrix/CVE-2026-88771-netscaler-rce) |
