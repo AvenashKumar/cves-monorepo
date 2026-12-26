@@ -15,7 +15,7 @@ do not own.
 
 ## Index, sorted by severity
 
-35 examples: 19 Critical, 12 High, 3 Medium, 1 Low.
+36 examples: 20 Critical, 12 High, 3 Medium, 1 Low.
 
 | CVE | Severity | What went wrong, in plain words | Affected | Fixed | Example |
 | --- | --- | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ do not own.
 | CVE-2026-111497 | Critical (9.2) | Brotli2Shell: the decoder treated an invalid block switch as a need for more input and kept appending bytes to an eight byte internal buffer, corrupting decoder state | Brotli 1.0.3 to 1.2.0, Node.js 24.22.0 | Brotli 1.2.1, Node.js 24.22.1 | [brotli/CVE-2026-111497-brotli2shell](brotli/CVE-2026-111497-brotli2shell) |
 | CVE-2026-33557, residual CVE-2026-110985 | Critical (9.1) | The broker's default JWT validator accepted any invented token without checking its signature, so an attacker could authenticate as any user, including a superuser; the first fix left a silent fallback when no JWKS endpoint URL was configured | Kafka 4.1.0 to 4.1.1, residual 4.1.0 to 4.1.2, 4.2.0 to 4.2.1, 4.3.0 | 4.2.2, 4.3.1, 4.4.0 | [kafka/CVE-2026-33557-forged-jwt](kafka/CVE-2026-33557-forged-jwt) |
 | CVE-2026-144233 | Critical (9.1) | RabbitMQ management OAuth2 proxy route needed no login and added the broker's own client secret, so a stranger could mint an admin token | RabbitMQ 4.2.9 to 4.2.12, 4.3.3 to 4.3.7, 4.4.0 with OAuth2 management sign-on | 4.4.1 and fixed builds per line (see module) | [rabbitmq/CVE-2026-144233-admin-token](rabbitmq/CVE-2026-144233-admin-token) |
+| CVE-2026-156441 | Critical (9.1) | Quantum CatDV Server did not restrict account creation, so a stranger with no login could create an administrator account and sign in with it; exploited at a customer before the fix, CISA KEV since 23 December 2026 | CatDV Server all versions before 10.8.1 | 10.8.1, or take the server offline until installed | [catdv/CVE-2026-156441-admin-account-creation](catdv/CVE-2026-156441-admin-account-creation) |
 | CVE-2026-59484 | Critical (9.1) | Spring LDAP reused the application certificate strategy for user login, so any password was accepted for a valid user name | Spring LDAP 4.2.0, 4.1.0 to 4.1.3, 4.0.0 to 4.0.7 and older | 4.2.1, 4.1.4, 4.0.8 | [spring-ldap/CVE-2026-59484-password-check-skipped](spring-ldap/CVE-2026-59484-password-check-skipped) |
 | CVE-2026-59414 | Critical (9.1) | A configured path ending in a slash made the Spring Boot security pattern double slashed, so the rule matched nothing and the endpoint fell through unprotected | Spring Boot 4.1.0 to 4.1.2, 4.0.0 to 4.0.9, 3.5.0 to 3.5.17 and older | 4.1.3, 4.0.10 (older lines per module) | [spring-boot/CVE-2026-59414-trailing-slash-auth-bypass](spring-boot/CVE-2026-59414-trailing-slash-auth-bypass) |
 | No CVE assigned | Critical (no CVSS) | Five memory flaws in Cloudflare workerd native glue, two rated Critical by Cloudflare, broke the wall between tenants sharing one process | Self-hosted workerd before the fix; managed Workers fixed in production | workerd v1.20260619.1 | [cloudflare/workerd-2026-memory-corruption](cloudflare/workerd-2026-memory-corruption) |
