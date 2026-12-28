@@ -15,7 +15,7 @@ do not own.
 
 ## Index, sorted by severity
 
-37 examples: 21 Critical, 12 High, 3 Medium, 1 Low.
+38 examples: 22 Critical, 12 High, 3 Medium, 1 Low.
 
 | CVE | Severity | What went wrong, in plain words | Affected | Fixed | Example |
 | --- | --- | --- | --- | --- | --- |
@@ -39,6 +39,7 @@ do not own.
 | CVE-2026-156441 | Critical (9.1) | Quantum CatDV Server did not restrict account creation, so a stranger with no login could create an administrator account and sign in with it; exploited at a customer before the fix, CISA KEV since 23 December 2026 | CatDV Server all versions before 10.8.1 | 10.8.1, or take the server offline until installed | [catdv/CVE-2026-156441-admin-account-creation](catdv/CVE-2026-156441-admin-account-creation) |
 | CVE-2026-59484 | Critical (9.1) | Spring LDAP reused the application certificate strategy for user login, so any password was accepted for a valid user name | Spring LDAP 4.2.0, 4.1.0 to 4.1.3, 4.0.0 to 4.0.7 and older | 4.2.1, 4.1.4, 4.0.8 | [spring-ldap/CVE-2026-59484-password-check-skipped](spring-ldap/CVE-2026-59484-password-check-skipped) |
 | CVE-2026-59414 | Critical (9.1) | A configured path ending in a slash made the Spring Boot security pattern double slashed, so the rule matched nothing and the endpoint fell through unprotected | Spring Boot 4.1.0 to 4.1.2, 4.0.0 to 4.0.9, 3.5.0 to 3.5.17 and older | 4.1.3, 4.0.10 (older lines per module) | [spring-boot/CVE-2026-59414-trailing-slash-auth-bypass](spring-boot/CVE-2026-59414-trailing-slash-auth-bypass) |
+| CVE-2026-149118 | Critical (no CVSS published) | ActiveMQ Classic turned an unrecognised WebSocket subprotocol into a transport URI, so a stranger with no login could pick the transport factory and make the broker load attacker controlled configuration | ActiveMQ Classic 5.14.0 to 5.19.12, 6.0.0 to 6.4.0 with a WS or WSS connector enabled and reachable | 5.19.13, 6.4.1 | [activemq/CVE-2026-149118-websocket-subprotocol](activemq/CVE-2026-149118-websocket-subprotocol) |
 | No CVE assigned | Critical (no CVSS) | Five memory flaws in Cloudflare workerd native glue, two rated Critical by Cloudflare, broke the wall between tenants sharing one process | Self-hosted workerd before the fix; managed Workers fixed in production | workerd v1.20260619.1 | [cloudflare/workerd-2026-memory-corruption](cloudflare/workerd-2026-memory-corruption) |
 | CVE-2026-34197 | High (8.8) | ActiveMQ Jolokia bridge let a low privilege console user load a remote Spring XML context, running attacker code inside the broker | ActiveMQ before 5.19.4, 6.0.0 before 6.2.3 | 5.19.4, 6.2.3 (later bypass fixed in 5.19.7, 6.2.6) | [activemq/CVE-2026-34197-jolokia-rce](activemq/CVE-2026-34197-jolokia-rce) |
 | CVE-2026-124827 | High (8.8) | Django4Shell: a GeoDjango RasterField definition with user controlled name and driver could make GDAL write files where the attacker chose | Django 6.1 before 6.1.4, 6.0 before 6.0.11, 5.2 before 5.2.20 | 6.1.4, 6.0.11, 5.2.20 | [django/CVE-2026-124827-django4shell](django/CVE-2026-124827-django4shell) |
