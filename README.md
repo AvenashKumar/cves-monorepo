@@ -15,7 +15,7 @@ do not own.
 
 ## Index, sorted by severity
 
-38 examples: 22 Critical, 12 High, 3 Medium, 1 Low.
+39 examples: 23 Critical, 12 High, 3 Medium, 1 Low.
 
 | CVE | Severity | What went wrong, in plain words | Affected | Fixed | Example |
 | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ do not own.
 | CVE-2026-125615 | Critical (9.8) | Movable Type installation wizard mt-wizard.cgi, left reachable after setup, pasted visitor input into an OS command, so a stranger with no account could run server commands; attacks observed before the fix, CISA KEV since 23 December 2026 | Movable Type 9.3.1, 9.0.11, 8.8.7 and earlier in their lines, end of life releases from 3.3, PowerCMS | 9.3.3, 9.0.13, 8.8.9 recommended (wizard fix in 9.3.2, 9.0.12, 8.8.8), or delete mt-wizard.cgi | [movable-type/CVE-2026-125615-wizard-command-injection](movable-type/CVE-2026-125615-wizard-command-injection) |
 | CVE-2026-158040 | Critical (9.8) | Amazon Deep Java Library loaded and initialized precompiled Java classes bundled inside a model package, so whoever supplied the model supplied code that ran in the loading process | ai.djl:api 0.7.0 to 0.38.0 | 0.39.0 (bundled classes opt-in only) | [djl/CVE-2026-158040-bundled-classes](djl/CVE-2026-158040-bundled-classes) |
 | CVE-2026-155101 | Critical (9.8) | MongoDB Ops Manager looked usernames up lowercased but checked reset tokens case insensitively, so a twin account with a dotless i could reset the real admin password, Global Owner included | Ops Manager 8.0.0 to 8.0.28, 9.0.0 to 9.0.2 with self-registration on (default) | 8.0.29, 9.0.3 | [mongodb-ops-manager/CVE-2026-155101-unicode-password-reset](mongodb-ops-manager/CVE-2026-155101-unicode-password-reset) |
+| CVE-2026-152654 | Critical (9.8) | SonicWall SMA 1000 management console REST API could be reached through an alternate path with no login, so a stranger could read the configuration, change security settings, and where SSH was reachable take over the operating system; exploited in the wild, CISA KEV since 28 December 2026 | SMA 1000 models 6210, 7210, 8200v on 12.4.3-03670 (platform-hotfix) and older 12.4.x | 12.4.3-04052 (platform-hotfix) or higher; 12.5.x not affected | [sonicwall/CVE-2026-152654-management-api-auth-bypass](sonicwall/CVE-2026-152654-management-api-auth-bypass) |
 | CVE-2026-143945 | Critical (9.8) | Node.js JSON.parse cleanup on malformed deeply nested input freed memory still in use, corrupting the process even though the error was caught | Node.js 26.0.0 to 26.15.0, 27 alphas | Node.js 26.15.1 | [node/CVE-2026-143945-json-parse-corruption](node/CVE-2026-143945-json-parse-corruption) |
 | CVE-2026-46817 | Critical (9.8) | Oracle Payments File Transmission could be taken over by an unauthenticated attacker over HTTP; Oracle publishes almost no mechanism detail | Oracle E-Business Suite 12.2.3 to 12.2.15 | May 2026 Critical Security Patch Update | [oracle/CVE-2026-46817-payments-takeover](oracle/CVE-2026-46817-payments-takeover) |
 | CVE-2026-88771 | Critical (9.5) | Citrix NetScaler improper input validation let an unauthenticated attacker run arbitrary commands on the gateway, default config included | NetScaler ADC and Gateway below fixed builds | CTX697096 fixed builds per train | [citrix/CVE-2026-88771-netscaler-rce](citrix/CVE-2026-88771-netscaler-rce) |
