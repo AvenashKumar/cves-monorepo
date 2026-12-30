@@ -15,7 +15,7 @@ do not own.
 
 ## Index, sorted by severity
 
-39 examples: 23 Critical, 12 High, 3 Medium, 1 Low.
+40 examples: 24 Critical, 12 High, 3 Medium, 1 Low.
 
 | CVE | Severity | What went wrong, in plain words | Affected | Fixed | Example |
 | --- | --- | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ do not own.
 | CVE-2026-158040 | Critical (9.8) | Amazon Deep Java Library loaded and initialized precompiled Java classes bundled inside a model package, so whoever supplied the model supplied code that ran in the loading process | ai.djl:api 0.7.0 to 0.38.0 | 0.39.0 (bundled classes opt-in only) | [djl/CVE-2026-158040-bundled-classes](djl/CVE-2026-158040-bundled-classes) |
 | CVE-2026-155101 | Critical (9.8) | MongoDB Ops Manager looked usernames up lowercased but checked reset tokens case insensitively, so a twin account with a dotless i could reset the real admin password, Global Owner included | Ops Manager 8.0.0 to 8.0.28, 9.0.0 to 9.0.2 with self-registration on (default) | 8.0.29, 9.0.3 | [mongodb-ops-manager/CVE-2026-155101-unicode-password-reset](mongodb-ops-manager/CVE-2026-155101-unicode-password-reset) |
 | CVE-2026-152654 | Critical (9.8) | SonicWall SMA 1000 management console REST API could be reached through an alternate path with no login, so a stranger could read the configuration, change security settings, and where SSH was reachable take over the operating system; exploited in the wild, CISA KEV since 28 December 2026 | SMA 1000 models 6210, 7210, 8200v on 12.4.3-03670 (platform-hotfix) and older 12.4.x | 12.4.3-04052 (platform-hotfix) or higher; 12.5.x not affected | [sonicwall/CVE-2026-152654-management-api-auth-bypass](sonicwall/CVE-2026-152654-management-api-auth-bypass) |
+| CVE-2026-161211 | Critical (9.8) | Nu Html Checker web service fetched and compiled any schema named in the request, and a Schematron schema could call Java methods through the bundled Saxon, so a stranger could run commands and read local files; used against W3C on 19 December 2026, CISA KEV since 29 December 2026 | Nu Html Checker before 26.12.22 run as a web service (vnu.jar servlet, vnu.war, Docker image, vnu-jar); Maven artifact with Saxon-HE limited to file reads | 26.12.22 | [nu-validator/CVE-2026-161211-request-supplied-schema](nu-validator/CVE-2026-161211-request-supplied-schema) |
 | CVE-2026-143945 | Critical (9.8) | Node.js JSON.parse cleanup on malformed deeply nested input freed memory still in use, corrupting the process even though the error was caught | Node.js 26.0.0 to 26.15.0, 27 alphas | Node.js 26.15.1 | [node/CVE-2026-143945-json-parse-corruption](node/CVE-2026-143945-json-parse-corruption) |
 | CVE-2026-46817 | Critical (9.8) | Oracle Payments File Transmission could be taken over by an unauthenticated attacker over HTTP; Oracle publishes almost no mechanism detail | Oracle E-Business Suite 12.2.3 to 12.2.15 | May 2026 Critical Security Patch Update | [oracle/CVE-2026-46817-payments-takeover](oracle/CVE-2026-46817-payments-takeover) |
 | CVE-2026-88771 | Critical (9.5) | Citrix NetScaler improper input validation let an unauthenticated attacker run arbitrary commands on the gateway, default config included | NetScaler ADC and Gateway below fixed builds | CTX697096 fixed builds per train | [citrix/CVE-2026-88771-netscaler-rce](citrix/CVE-2026-88771-netscaler-rce) |
