@@ -15,12 +15,13 @@ do not own.
 
 ## Index, sorted by severity
 
-41 examples: 25 Critical, 12 High, 3 Medium, 1 Low.
+42 examples: 26 Critical, 12 High, 3 Medium, 1 Low.
 
 | CVE | Severity | What went wrong, in plain words | Affected | Fixed | Example |
 | --- | --- | --- | --- | --- | --- |
 | CVE-2026-131524 | Critical (10.0) | Cisco ASA and FTD VPN web server had a heap buffer overflow reachable before login, so a stranger could run code on the firewall | ASA and FTD releases below the first fixed release | Cisco first fixed releases (see module) | [cisco/CVE-2026-131524-asa-ftd-vpn-rce](cisco/CVE-2026-131524-asa-ftd-vpn-rce) |
 | CVE-2026-120017 | Critical (10.0) | SAP NetWeaver SAML sign-on did not properly verify assertion signatures, so a forged SAML response could log the attacker in as any user | SAP_BASIS 702, 731, 740, 750 to 758, 816, 920 to 922 with SAML 2.0 sign-on | SAP Security Note 3849308 | [sap/CVE-2026-120017-netweaver-saml-bypass](sap/CVE-2026-120017-netweaver-saml-bypass) |
+| CVE-2026-19295 | Critical (9.9) | Langflow saved a flow template type field as text, then resolved it through an eval() path, so a signed-in user ran operating system commands as the server even with custom components switched off; exploitation recorded by VulnCheck canaries on 29 December 2026 | Langflow OSS 1.0.0 to 1.11.1 | 1.11.2 (go to a current supported release) | [langflow/CVE-2026-19295-type-field-eval](langflow/CVE-2026-19295-type-field-eval) |
 | CVE-2026-138442 | Critical (9.3 ServiceNow, 10.0 NVD) | ServiceNow AI Platform script sandbox used outside input to select which class or code ran, so a stranger with no account could escape the sandbox and execute code on the instance; exploited before the fix, CISA KEV since 22 December 2026 | Yokohama, Zurich, Australia, Brazil builds below fixed builds in KB3241765 | Fixed builds per family in KB3241765 (see module) | [servicenow/CVE-2026-138442-unsafe-reflection-sandbox](servicenow/CVE-2026-138442-unsafe-reflection-sandbox) |
 | CVE-2026-41940 | Critical (9.8) | cPanel wrote the username into a session file without cleaning newlines, so injected fields like hasroot=1 turned a stranger into a logged in admin | cPanel and WHM after 11.40 below fixed builds, DNSOnly, WP Squared | Fixed builds per branch, for example 11.136.0.5 | [cpanel/CVE-2026-41940-auth-bypass](cpanel/CVE-2026-41940-auth-bypass) |
 | CVE-2026-134176 | Critical (9.8) | Apache Roller installer took its page title from the request and looked it up as a message key, and Struts evaluated part of an unknown key as an OGNL expression, so a stranger could run server commands with one request | Apache Roller 6.1.6 through 6.1.7 | 6.1.8 | [apache-roller/CVE-2026-134176-installer-title-ognl](apache-roller/CVE-2026-134176-installer-title-ognl) |
